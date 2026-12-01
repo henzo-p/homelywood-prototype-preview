@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111"><title>Homelywood · Manager ID</title>
+<link rel="stylesheet" href="./assets/style.css">
+<style>
+body{padding-bottom:30px}.mgr-main{width:min(100% - 32px,1120px);margin:30px auto 55px}
+.mgr-kicker{color:var(--go);font:700 11px Barlow,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.mgr-title{font:400 clamp(38px,7vw,58px)/.95 "Bebas Neue",Impact,sans-serif;margin:8px 0;color:var(--tx)}
+.mgr-title span{color:var(--go)}.mgr-intro{max-width:680px;color:var(--mt);font-size:14px;line-height:1.55}
+.mgr-banner{margin:18px 0;padding:12px 14px;border:1px solid #8a6100;background:#f2a90012;border-radius:8px;color:var(--tx);font-size:12px;line-height:1.5}
+.mgr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.mgr-stat,.mgr-card{background:linear-gradient(145deg,#242424,#171717);border:1px solid var(--ln);border-radius:11px;padding:17px}
+.mgr-stat small{display:block;color:var(--mt);font-size:10px;text-transform:uppercase;letter-spacing:.1em}
+.mgr-stat strong{display:block;color:var(--go);font:34px/1.1 "Bebas Neue",Impact,sans-serif;margin:7px 0 3px}
+.mgr-stat span{font-size:11px;color:var(--mt)}
+.mgr-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,.8fr);gap:14px}
+.mgr-card h2{font:26px/1 "Bebas Neue",Impact,sans-serif;margin:0 0 14px}
+.mgr-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mgr-tools input,.mgr-tools select,.mgr-login input{min-height:42px;background:var(--cd);border:1px solid var(--ln);border-radius:7px;color:var(--tx);padding:9px 11px;font:14px Barlow,system-ui,sans-serif}
+.mgr-tools input{flex:1;min-width:180px}.mgr-tools select{min-width:130px}
+.mgr-table-wrap{overflow:auto}.mgr-table{width:100%;border-collapse:collapse;min-width:560px;font-size:12px}
+.mgr-table th{text-align:left;color:var(--mt);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--ln)}
+.mgr-table td{padding:12px 8px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.mgr-user{font-weight:700}.mgr-sub{display:block;color:var(--mt);font-size:10px;margin-top:3px}
+.mgr-status{display:inline-block;padding:4px 8px;border-radius:20px;background:#1d382b;color:#8ee0ae;font-size:10px}
+.mgr-status.off{background:#463611;color:#ffd47a}
+.mgr-action{background:none;border:1px solid var(--ln);border-radius:6px;color:var(--go);padding:7px 10px;font:16px "Bebas Neue",Impact,sans-serif;cursor:pointer}
+.mgr-side-list{display:grid;gap:12px}.mgr-side-item{display:flex;justify-content:space-between;gap:12px;padding-bottom:11px;border-bottom:1px solid var(--ln);font-size:12px}
+.mgr-side-item span{color:var(--mt)}.mgr-footnote{font-size:11px;color:var(--mt);line-height:1.5;margin-top:14px}
+.mgr-empty{padding:24px;text-align:center;color:var(--mt);font-size:12px}
+.mgr-hidden{display:none!important}.mgr-login{max-width:430px}.mgr-login label{display:block;color:var(--mt);font-size:12px;margin:12px 0 5px}
+.mgr-login input{width:100%;min-height:46px}.mgr-btn{width:100%;margin-top:14px;min-height:46px}
+.mgr-message{display:none;margin:0 0 14px;padding:11px 13px;border:1px solid var(--go);border-radius:7px;font-size:12px;line-height:1.5}
+.mgr-message.error{border-color:#b44;background:#b4422418}.mgr-tabs{display:flex;gap:8px;margin:18px 0}
+.mgr-tab{padding:10px 14px;border:1px solid var(--ln);border-radius:7px;background:#171717;color:var(--mt);font:18px "Bebas Neue",Impact,sans-serif;cursor:pointer}
+.mgr-tab.active{background:var(--go);border-color:var(--go);color:#111}
+.mgr-topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mgr-logout{background:none;border:1px solid var(--ln);border-radius:7px;color:var(--go);padding:8px 12px;cursor:pointer}
+.mgr-toggle{accent-color:var(--go);width:18px;height:18px;vertical-align:middle}
+@media(max-width:800px){.mgr-stats{grid-template-columns:repeat(2,1fr)}.mgr-grid{grid-template-columns:1fr}}
+@media(max-width:440px){.mgr-main{width:calc(100% - 24px);margin-top:22px}.mgr-stats{gap:8px}.mgr-stat{padding:13px}.mgr-card{padding:14px}}
+</style></head>
+<body>
+<header class="hdr"><a class="hdr-brand" href="./index.html#home"><img class="lg" alt="Homelywood" src="./assets/logo-header.png"><div><div class="bb" style="font-size:22px;line-height:1">HOMELYWOOD</div><div class="hdr-tag">Pub &amp; Restaurant · Livigno</div></div></a><a class="home-text-link" href="./account-preview.html">AREA ID →</a></header>
+<main class="mgr-main">
+<div class="mgr-kicker">CONTROL ROOM · HOMELYWOOD ID</div>
+<h1 class="mgr-title">CLIENTI <span>& COMMUNITY.</span></h1>
+<p class="mgr-intro">Console riservata per la gestione della community Homelywood. Accesso consentito esclusivamente a Manager e Admin autorizzati.</p>
+<div id="mgrMessage" class="mgr-message" role="status" aria-live="polite"></div>
+<section id="loginPanel" class="mgr-card mgr-login">
+<h2>ACCESSO RISERVATO</h2>
+<p class="mgr-intro">Accedi con il tuo account Homelywood autorizzato.</p>
+<form id="mgrLoginForm">
+<label for="mgrEmail">Email</label><input id="mgrEmail" type="email" autocomplete="username" required>
+<label for="mgrPassword">Password</label><input id="mgrPassword" type="password" autocomplete="current-password" required>
+<button class="btn mgr-btn" type="submit">ACCEDI</button>
+</form>
+</section>
+<section id="dashboard" class="mgr-hidden">
+<div class="mgr-topline"><p class="mgr-intro" id="signedInAs">Sessione manager autorizzata.</p><button id="mgrLogout" class="mgr-logout" type="button">ESCI</button></div>
+<div class="mgr-stats">
+<div class="mgr-stat"><small>Utenti registrati</small><strong id="statTotal">—</strong><span>Account cliente</span></div>
+<div class="mgr-stat"><small>Nuovi iscritti</small><strong id="statNew">—</strong><span>Ultimi 30 giorni</span></div>
+<div class="mgr-stat"><small>Account attivi</small><strong id="statActive">—</strong><span>Clienti attivi</span></div>
+<div class="mgr-stat"><small>Consenso marketing</small><strong id="statMarketing">—</strong><span>Percentuale sul totale</span></div>
+</div>
+<div class="mgr-tabs" role="tablist">
+<button class="mgr-tab active" id="customersTab" type="button">CLIENTI</button>
+<button class="mgr-tab mgr-hidden" id="staffTab" type="button">STAFF &amp; RUOLI</button>
+</div>
+<section id="customersSection" class="mgr-card">
+<h2>UTENTI REGISTRATI</h2>
+<div class="mgr-tools">
+<input id="searchUser" type="search" placeholder="Cerca ID, nome o email…" aria-label="Cerca utenti">
+<select id="marketingFilter" aria-label="Filtra consenso marketing"><option value="all">Marketing: tutti</option><option value="yes">Consenso sì</option><option value="no">Consenso no</option></select>
+</div>
+<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>CLIENTE</th><th>REGISTRAZIONE</th><th>STATO</th><th>MARKETING</th></tr></thead><tbody id="usersBody"><tr><td colspan="4" class="mgr-empty">Caricamento…</td></tr></tbody></table></div>
+<p class="mgr-footnote">Consultazione in sola lettura. I consensi sono mostrati come stato dell’ultima registrazione e non sono modificabili da questa console.</p>
+</section>
+<section id="staffSection" class="mgr-card mgr-hidden">
+<h2>GESTIONE RUOLI STAFF</h2>
+<p class="mgr-intro">Solo Admin può assegnare o revocare il permesso Manager. Il ruolo operativo della persona non viene modificato.</p>
+<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>MEMBRO STAFF</th><th>RUOLO OPERATIVO</th><th>ACCOUNT</th><th>MANAGER</th></tr></thead><tbody id="staffBody"></tbody></table></div>
+<p class="mgr-footnote">Ogni assegnazione o revoca viene registrata nell’audit log. Gli Admin non possono essere modificati da questa schermata.</p>
+</section>
+</section>
+</main>
+<footer class="account-footer">HOMELYWOOD PUB &amp; RESTAURANT · LIVIGNO</footer>
+<script>
+const SUPABASE_URL="https://osilbdyogneeeaeaudns.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_i5gE_OXFEhtzLRRjgs5eIA_LCHaOoYg";
+let sb=null, customers=[], staff=[];
+const $=id=>document.getElementById(id);
+function showMessage(text,error=false){$("mgrMessage").textContent=text;$("mgrMessage").classList.toggle("error",error);$("mgrMessage").style.display="block"}
+function clearMessage(){$("mgrMessage").style.display="none"}
+async function initSupabase(){
+ if(sb)return sb;
+ let sdk;
+ try{sdk=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm")}
+ catch(e){sdk=await import("https://esm.sh/@supabase/supabase-js@2")}
+ sb=sdk.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ return sb;
+}
+function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fmtDate(value){if(!value)return "—";return new Date(value).toLocaleDateString("it-IT")}
+function setView(authorized){$("loginPanel").classList.toggle("mgr-hidden",authorized);$("dashboard").classList.toggle("mgr-hidden",!authorized)}
+async function loadDashboard(user){
+ const [{data:manager,error:mErr},{data:admin,error:aErr}]=await Promise.all([
+  sb.rpc("is_homelywood_manager"),sb.rpc("is_homelywood_admin")
+ ]);
+ if(mErr||!manager)throw new Error("Il tuo account non è autorizzato alla Dashboard Manager.");
+ const isAdmin=!aErr&&!!admin;
+ $("signedInAs").textContent="Sessione: "+(user.email||"utente")+" · "+(isAdmin?"ADMIN":"MANAGER");
+ $("staffTab").classList.toggle("mgr-hidden",!isAdmin);
+ const {data,error}=await sb.rpc("manager_list_customers");
+ if(error)throw error;
+ customers=data||[];
+ renderCustomers();
+ if(isAdmin){
+  const res=await sb.rpc("admin_list_staff");
+  if(res.error)throw res.error;
+  staff=res.data||[];renderStaff();
+ }
+ setView(true);
+}
+function renderCustomers(){
+ const q=$("searchUser").value.trim().toLowerCase(), mk=$("marketingFilter").value;
+ const rows=customers.filter(u=>(!q||[u.public_code,u.full_name,u.email,u.phone].some(v=>String(v||"").toLowerCase().includes(q)))&&(mk==="all"||(mk==="yes"?u.marketing_accepted:!u.marketing_accepted)));
+ const total=customers.length,active=customers.filter(x=>x.account_active).length,marketing=customers.filter(x=>x.marketing_accepted).length;
+ const since=Date.now()-30*24*60*60*1000,newUsers=customers.filter(x=>new Date(x.registered_at).getTime()>=since).length;
+ $("statTotal").textContent=total;$("statNew").textContent=newUsers;$("statActive").textContent=active;
+ $("statMarketing").textContent=total?Math.round(marketing/total*100)+"%":"0%";
+ $("usersBody").innerHTML=rows.length?rows.map(u=>'<tr><td><span class="mgr-user">'+safe(u.full_name||"Cliente")+'</span><span class="mgr-sub">'+safe(u.public_code||"ID non assegnato")+' · '+safe(u.email)+'</span></td><td>'+fmtDate(u.registered_at)+'</td><td><span class="mgr-status '+(u.account_active?"":"off")+'">'+(u.account_active?"Attivo":"Disattivato")+'</span></td><td>'+(u.marketing_accepted?"Sì":"No")+'</td></tr>').join(""):'<tr><td colspan="4" class="mgr-empty">Nessun cliente trovato.</td></tr>';
+}
+function renderStaff(){
+ $("staffBody").innerHTML=staff.length?staff.map(s=>'<tr><td><span class="mgr-user">'+safe(s.full_name||"Staff")+'</span><span class="mgr-sub">'+safe(s.email)+'</span></td><td>'+safe(s.operational_role)+'</td><td><span class="mgr-status '+(s.account_active?"":"off")+'">'+(s.account_active?"Attivo":"Disattivo")+'</span></td><td><label><input class="mgr-toggle" type="checkbox" data-staff-id="'+safe(s.user_id)+'" '+(s.manager_enabled?"checked":"")+' '+(!s.account_active?"disabled":"")+' aria-label="Permesso manager per '+safe(s.full_name)+'"></label></td></tr>').join(""):'<tr><td colspan="4" class="mgr-empty">Nessun membro staff registrato.</td></tr>';
+}
+$("mgrLoginForm").addEventListener("submit",async e=>{
+ e.preventDefault();clearMessage();const btn=e.currentTarget.querySelector("button");btn.disabled=true;btn.textContent="ACCESSO…";
+ try{await initSupabase();const {data,error}=await sb.auth.signInWithPassword({email:$("mgrEmail").value.trim(),password:$("mgrPassword").value});if(error)throw error;await loadDashboard(data.user)}
+ catch(err){console.error(err);await sb?.auth.signOut();setView(false);showMessage(err.message==="Il tuo account non è autorizzato alla Dashboard Manager."?err.message:"Accesso non riuscito. Verifica le credenziali e le autorizzazioni.",true)}
+ finally{btn.disabled=false;btn.textContent="ACCEDI"}
+});
+$("mgrLogout").onclick=async()=>{await sb?.auth.signOut();customers=[];staff=[];setView(false);clearMessage()};
+$("searchUser").addEventListener("input",renderCustomers);$("marketingFilter").addEventListener("change",renderCustomers);
+$("customersTab").onclick=()=>{$("customersTab").classList.add("active");$("staffTab").classList.remove("active");$("customersSection").classList.remove("mgr-hidden");$("staffSection").classList.add("mgr-hidden")};
+$("staffTab").onclick=()=>{$("staffTab").classList.add("active");$("customersTab").classList.remove("active");$("staffSection").classList.remove("mgr-hidden");$("customersSection").classList.add("mgr-hidden")};
+$("staffBody").addEventListener("change",async e=>{
+ const input=e.target.closest("input[data-staff-id]");if(!input)return;
+ input.disabled=true;const id=input.dataset.staffId,desired=input.checked;
+ try{const {error}=await sb.rpc("set_staff_manager",{target_user_id:id,make_manager:desired});if(error)throw error;const {data,error:refreshError}=await sb.rpc("admin_list_staff");if(refreshError)throw refreshError;staff=data||[];renderStaff();showMessage(desired?"Permesso Manager assegnato.":"Permesso Manager revocato.")}
+ catch(err){console.error(err);input.checked=!desired;showMessage("Operazione non riuscita. Verifica i permessi e riprova.",true);input.disabled=false}
+});
+(async()=>{
+ try{await initSupabase();const {data:{session}}=await sb.auth.getSession();if(session?.user){try{await loadDashboard(session.user)}catch(e){await sb.auth.signOut();setView(false);showMessage(e.message,true)}}}
+ catch(e){showMessage("Servizio account non disponibile. Ricarica la pagina.",true)}
+})();
+</script></body></html>
