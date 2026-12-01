@@ -240,16 +240,26 @@ async function resolveAccess(user){
     .eq("id",user.id).maybeSingle();
   if(error) throw error;
   if(!profile||!profile.active) throw new Error("account_inactive_or_profile_missing");
+  const requested=new URLSearchParams(location.search).get("next")||"";
+  const allowedNext=["manager-preview.html","warehouse-preview.html","area-sala-preview.html","area-sala-live-preview.html","kitchen-live-preview.html"];
+  const next=allowedNext.includes(requested)?requested:"";
   if(profile.is_admin||profile.is_manager){
-    location.replace("./manager-preview.html");
+    location.replace("./"+(next==="warehouse-preview.html"?"warehouse-preview.html":"manager-preview.html"));
     return "redirect";
   }
-  const staffRoles=["waiter","cashier","manager","delivery","kitchen"];
-  if(staffRoles.includes(profile.role)){
+  if(profile.role==="waiter"||profile.role==="cashier"){
+    location.replace("./"+(next==="area-sala-preview.html"?"area-sala-preview.html":"area-sala-live-preview.html"));
+    return "redirect";
+  }
+  if(profile.role==="kitchen"){
+    location.replace("./kitchen-live-preview.html");
+    return "redirect";
+  }
+  if(profile.role==="delivery"){
     $("authPanel").classList.add("account-hidden");
     $("accountPanel").classList.add("account-hidden");
     $("staffAccessPanel").classList.remove("account-hidden");
-    $("staffAccessMessage").textContent="Account riconosciuto · ruolo operativo: "+profile.role+". L’area operativa dedicata sarà resa disponibile in questa fase di sviluppo.";
+    $("staffAccessMessage").textContent="Account riconosciuto · ruolo operativo: delivery. L’area dedicata non è ancora attiva.";
     return "staff";
   }
   return "customer";
