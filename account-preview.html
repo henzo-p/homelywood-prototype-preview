@@ -248,7 +248,7 @@ async function resolveAccess(user){
     return "redirect";
   }
   if(profile.role==="waiter"||profile.role==="cashier"){
-    location.replace("./"+(next==="area-sala-preview.html"?"area-sala-preview.html":"area-sala-live-preview.html"));
+    location.replace("./area-sala-live-preview.html");
     return "redirect";
   }
   if(profile.role==="kitchen"){
