@@ -247,7 +247,7 @@ async function resolveAccess(user){
     location.replace("./"+(next==="warehouse-preview.html"?"warehouse-preview.html":"manager-preview.html"));
     return "redirect";
   }
-  if(profile.role==="waiter"||profile.role==="cashier"){
+  if(profile.role==="waiter"||profile.role==="cashier"||profile.role==="manager"){
     location.replace("./area-sala-live-preview.html");
     return "redirect";
   }
