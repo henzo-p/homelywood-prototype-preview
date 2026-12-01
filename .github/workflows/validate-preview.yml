@@ -1,0 +1,56 @@
+name: Validate Homelywood preview pages
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate page scripts and local navigation
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+          pages = [
+              "account-preview.html",
+              "manager-preview.html",
+              "warehouse-preview.html",
+              "area-sala-preview.html",
+              "area-sala-live-preview.html",
+              "kitchen-live-preview.html",
+          ]
+          for page in pages:
+              path = Path(page)
+              if not path.is_file():
+                  raise SystemExit(f"MISSING PAGE: {page}")
+              html = path.read_text(encoding="utf-8")
+              scripts = re.findall(r'<script\\b[^>]*type=["\\']module["\\'][^>]*>(.*?)</script>', html, re.I | re.S)
+              for i, script in enumerate(scripts, 1):
+                  target = Path("/tmp") / f"{path.stem}-{i}.mjs"
+                  target.write_text(script, encoding="utf-8")
+                  subprocess.run(["node", "--check", str(target)], check=True)
+              print(f"PASS: {page} ({len(scripts)} module scripts)")
+          links = {
+              "account-preview.html": ["manager-preview.html", "area-sala-live-preview.html", "kitchen-live-preview.html", "warehouse-preview.html"],
+              "manager-preview.html": ["area-sala-live-preview.html", "kitchen-live-preview.html", "warehouse-preview.html", "account-preview.html"],
+              "warehouse-preview.html": ["manager-preview.html", "area-sala-live-preview.html", "kitchen-live-preview.html"],
+              "area-sala-preview.html": ["area-sala-live-preview.html"],
+              "area-sala-live-preview.html": ["manager-preview.html", "kitchen-live-preview.html", "warehouse-preview.html", "account-preview.html"],
+              "kitchen-live-preview.html": ["manager-preview.html", "area-sala-live-preview.html", "warehouse-preview.html", "account-preview.html"],
+          }
+          for page, targets in links.items():
+              html = Path(page).read_text(encoding="utf-8")
+              for target in targets:
+                  if target not in html:
+                      raise SystemExit(f"BROKEN NAVIGATION: {page} -> {target}")
+          print("PASS: all expected local navigation targets are present")
+          PY
