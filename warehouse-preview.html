@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111"><title>Homelywood · Gestione Magazzino</title>
+<link rel="stylesheet" href="./assets/style.css">
+<style>
+body{padding-bottom:32px}.wh-main{width:min(100% - 32px,1120px);margin:30px auto 55px}
+.wh-kicker{color:var(--go);font:700 11px Barlow,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.wh-title{font:400 clamp(38px,7vw,58px)/.95 "Bebas Neue",Impact,sans-serif;margin:8px 0;color:var(--tx)}.wh-title span{color:var(--go)}
+.wh-intro{max-width:720px;color:var(--mt);font-size:14px;line-height:1.55}
+.wh-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+.wh-card{background:linear-gradient(145deg,#242424,#171717);border:1px solid var(--ln);border-radius:11px;padding:18px;margin:14px 0}
+.wh-form{display:grid;grid-template-columns:2fr 1.5fr 1fr 100px auto;gap:10px;align-items:end}
+.wh-field label{display:block;color:var(--mt);font-size:11px;margin:0 0 6px}
+.wh-field input,.wh-field select,.wh-search{width:100%;min-height:43px;background:var(--cd);border:1px solid var(--ln);border-radius:7px;color:var(--tx);padding:9px 11px;font:14px Barlow,system-ui,sans-serif}
+.wh-btn{min-height:42px;border:1px solid var(--ln);border-radius:7px;background:#171717;color:var(--go);padding:8px 13px;font:17px "Bebas Neue",Impact,sans-serif;cursor:pointer}
+.wh-btn.primary{background:var(--go);border-color:var(--go);color:#111}.wh-btn:disabled{opacity:.55;cursor:wait}
+.wh-table-wrap{overflow:auto}.wh-table{width:100%;border-collapse:collapse;min-width:660px;font-size:13px}
+.wh-table th{text-align:left;color:var(--mt);font-size:10px;letter-spacing:.08em;padding:11px 9px;border-bottom:1px solid var(--ln)}
+.wh-table td{padding:13px 9px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.wh-product{font-weight:700}.wh-muted{display:block;color:var(--mt);font-size:11px;margin-top:3px}
+.wh-stock{font-weight:700;color:var(--go);white-space:nowrap}.wh-actions{display:flex;gap:6px;flex-wrap:wrap}
+.wh-message{display:none;margin:12px 0;padding:11px 13px;border:1px solid var(--go);border-radius:7px;font-size:12px;line-height:1.5}.wh-message.error{border-color:#b44;background:#b4422418}
+.wh-empty{padding:28px;text-align:center;color:var(--mt);font-size:13px}.wh-badge{display:inline-block;padding:4px 8px;border:1px solid var(--ln);border-radius:20px;color:var(--go);font-size:10px}
+.wh-readonly{font-size:12px;color:var(--mt);padding:12px 14px;border:1px solid var(--ln);border-radius:8px;margin:14px 0}
+@media(max-width:760px){.wh-form{grid-template-columns:1fr 1fr}.wh-main{width:calc(100% - 24px);margin-top:22px}}
+</style>
+</head>
+<body>
+<header class="hdr"><a class="hdr-brand" href="./index.html#home"><img class="lg" alt="Homelywood" src="./assets/logo-header.png"><div><div class="bb" style="font-size:22px;line-height:1">HOMELYWOOD</div><div class="hdr-tag">Pub &amp; Restaurant · Livigno</div></div></a><a class="home-text-link" href="./manager-preview.html">DASHBOARD MANAGER →</a></header>
+<main class="wh-main">
+<div class="wh-kicker">OPERATIONS · STOCK CONTROL</div>
+<h1 class="wh-title">GESTIONE <span>MAGAZZINO.</span></h1>
+<p class="wh-intro">Controllo delle giacenze e delle posizioni dei prodotti. Le modifiche sono riservate a Manager e Admin; lo staff autorizzato può consultare i dati in sola lettura.</p>
+<div class="wh-toolbar"><div><span class="wh-badge" id="whRole">Verifica accesso…</span><p class="wh-intro" id="whUser" style="margin:7px 0 0"></p></div><div><button class="wh-btn" id="whRefresh" type="button">↻ AGGIORNA</button> <button class="wh-btn" id="whLogout" type="button">ESCI</button></div></div>
+<div id="whMessage" class="wh-message" role="status" aria-live="polite"></div>
+<section class="wh-card" id="whEditor" hidden>
+<h2 style="font:25px 'Bebas Neue',Impact,sans-serif;margin:0 0 14px">INSERISCI / MODIFICA PRODOTTO</h2>
+<form id="whForm" class="wh-form">
+<div class="wh-field"><label for="whProduct">PRODOTTO</label><input id="whProduct" maxlength="160" required placeholder="Nome prodotto"></div>
+<div class="wh-field"><label for="whLocation">POSIZIONE</label><input id="whLocation" maxlength="120" required placeholder="Es. Frigo principale"></div>
+<div class="wh-field"><label for="whQuantity">GIACENZA</label><input id="whQuantity" type="number" min="0" step="0.001" placeholder="Quantità"></div>
+<div class="wh-field"><label for="whUnit">UNITÀ</label><select id="whUnit"><option value="pz">pz</option><option value="kg">kg</option><option value="g">g</option><option value="l">l</option><option value="ml">ml</option></select></div>
+<button class="wh-btn primary" id="whSave" type="submit">SALVA</button>
+</form>
+<p class="wh-muted">La chiave prodotto è il nome: se esiste già, il salvataggio aggiorna la relativa posizione e giacenza.</p>
+</section>
+<div id="whReadOnly" class="wh-readonly" hidden>Modalità consultazione: puoi visualizzare prodotti, posizioni e quantità, ma non modificarli.</div>
+<section class="wh-card">
+<div class="wh-toolbar" style="margin:0 0 12px"><div><h2 style="font:26px 'Bebas Neue',Impact,sans-serif;margin:0">GIACENZE</h2><span class="wh-muted" id="whCount">Caricamento…</span></div><input class="wh-search" id="whSearch" type="search" placeholder="Cerca prodotto o posizione…" aria-label="Cerca prodotto o posizione" style="max-width:320px"></div>
+<div class="wh-table-wrap"><table class="wh-table"><thead><tr><th>PRODOTTO</th><th>POSIZIONE</th><th>GIACENZA</th><th>UNITÀ</th><th id="whActionsHead">AZIONI</th></tr></thead><tbody id="whRows"><tr><td colspan="5" class="wh-empty">Caricamento…</td></tr></tbody></table></div>
+</section>
+</main>
+<footer class="account-footer">HOMELYWOOD PUB &amp; RESTAURANT · LIVIGNO</footer>
+<script type="module">
+const URL="https://osilbdyogneeeaeaudns.supabase.co";
+const KEY="sb_publishable_i5gE_OXFEhtzLRRjgs5eIA_LCHaOoYg";
+const $=id=>document.getElementById(id);
+let sb,profile,isManager=false,records=[];
+function message(text,error=false){$("whMessage").textContent=text;$("whMessage").classList.toggle("error",error);$("whMessage").style.display="block"}
+function clearMessage(){$("whMessage").style.display="none"}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function init(){let sdk;try{sdk=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm")}catch(e){sdk=await import("https://esm.sh/@supabase/supabase-js@2")}sb=sdk.createClient(URL,KEY);
+ const {data:{session},error}=await sb.auth.getSession();if(error)throw error;if(!session?.user){location.replace("./account-preview.html?next=warehouse-preview.html");return}
+ const {data:p,error:pe}=await sb.from("profiles").select("id,full_name,role,active,is_manager,is_admin").eq("id",session.user.id).maybeSingle();if(pe)throw pe;if(!p||!p.active)throw new Error("Profilo non attivo.");
+ profile=p;isManager=!!(p.is_manager||p.is_admin);
+ const isKitchen=p.role==="kitchen";
+ if(!isManager&&!isKitchen)throw new Error("Accesso non autorizzato al Magazzino.");
+ $("whRole").textContent=isManager?(p.is_admin?"ADMIN · GESTIONE":"MANAGER · GESTIONE"):"CUCINA · SOLA LETTURA";
+ $("whUser").textContent=(p.full_name||session.user.email||"Utente Homelywood");
+ $("whEditor").hidden=!isManager;$("whReadOnly").hidden=isManager;$("whActionsHead").hidden=!isManager;
+ await load();
+}
+async function load(){clearMessage();$("whRows").innerHTML='<tr><td colspan="5" class="wh-empty">Caricamento…</td></tr>';
+ const {data,error}=await sb.from("kitchen_product_locations").select("product_name,location,stock_quantity,stock_unit,updated_at").order("product_name",{ascending:true});if(error)throw error;records=data||[];render()}
+function render(){const q=$("whSearch").value.trim().toLocaleLowerCase("it");const rows=records.filter(r=>!q||(r.product_name+" "+r.location).toLocaleLowerCase("it").includes(q));$("whCount").textContent=rows.length+" prodotti visualizzati · "+records.length+" totali";
+ $("whRows").innerHTML=rows.length?rows.map(r=>'<tr><td><span class="wh-product">'+safe(r.product_name)+'</span><span class="wh-muted">Aggiornato: '+(r.updated_at?new Date(r.updated_at).toLocaleString("it-IT"):"—")+'</span></td><td>'+safe(r.location)+'</td><td class="wh-stock">'+(r.stock_quantity===null?"—":safe(r.stock_quantity))+'</td><td>'+safe(r.stock_unit)+'</td><td>'+(isManager?'<div class="wh-actions"><button class="wh-btn" type="button" data-edit="'+safe(r.product_name)+'">MODIFICA</button><button class="wh-btn" type="button" data-delete="'+safe(r.product_name)+'">ELIMINA</button></div>':'—')+'</td></tr>').join(""):'<tr><td colspan="5" class="wh-empty">Nessun prodotto registrato. '+(isManager?"Aggiungi il primo prodotto dal modulo qui sopra.":"")+'</td></tr>'}
+function resetForm(){$("whProduct").value="";$("whLocation").value="";$("whQuantity").value="";$("whUnit").value="pz";$("whProduct").readOnly=false;$("whSave").textContent="SALVA"}
+$("whForm").addEventListener("submit",async e=>{e.preventDefault();if(!isManager)return;const product=$("whProduct").value.trim(),locationName=$("whLocation").value.trim(),raw=$("whQuantity").value,unit=$("whUnit").value;if(!product||!locationName)return;if(raw!==""&&(!Number.isFinite(Number(raw))||Number(raw)<0)){message("Inserisci una giacenza valida.",true);return}
+ const btn=$("whSave");btn.disabled=true;try{const {error}=await sb.from("kitchen_product_locations").upsert({product_name:product,location:locationName,stock_quantity:raw===""?null:Number(raw),stock_unit:unit,updated_by:profile.id,updated_at:new Date().toISOString()},{onConflict:"product_name"});if(error)throw error;resetForm();await load();message("Magazzino aggiornato.")}catch(err){message("Salvataggio non riuscito: "+err.message,true)}finally{btn.disabled=false}});
+$("whRows").addEventListener("click",async e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const r=records.find(x=>x.product_name===edit.dataset.edit);if(r){$("whProduct").value=r.product_name;$("whProduct").readOnly=true;$("whLocation").value=r.location;$("whQuantity").value=r.stock_quantity??"";$("whUnit").value=r.stock_unit;$("whSave").textContent="AGGIORNA";window.scrollTo({top:0,behavior:"smooth"})}}if(del){const name=del.dataset.delete;if(!isManager||!confirm("Eliminare "+name+" dal magazzino?"))return;del.disabled=true;const {error}=await sb.from("kitchen_product_locations").delete().eq("product_name",name);if(error){message("Eliminazione non riuscita: "+error.message,true);del.disabled=false;return}await load();message("Prodotto eliminato.")}});
+$("whSearch").addEventListener("input",render);$("whRefresh").addEventListener("click",()=>load().catch(e=>message(e.message,true)));
+$("whLogout").addEventListener("click",async()=>{await sb.auth.signOut();location.replace("./account-preview.html")});
+sb?.auth?.onAuthStateChange((_event,session)=>{if(!session)location.replace("./account-preview.html")});
+init().catch(e=>{console.error(e);message(e.message||"Errore di accesso.",true);$("whRole").textContent="ACCESSO NON DISPONIBILE"});
+</script>
+</body></html>
