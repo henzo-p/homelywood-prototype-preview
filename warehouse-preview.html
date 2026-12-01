@@ -62,6 +62,7 @@ function message(text,error=false){$("whMessage").textContent=text;$("whMessage"
 function clearMessage(){$("whMessage").style.display="none"}
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function init(){let sdk;try{sdk=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm")}catch(e){sdk=await import("https://esm.sh/@supabase/supabase-js@2")}sb=sdk.createClient(URL,KEY);
+ sb.auth.onAuthStateChange((_event,session)=>{if(!session)location.replace("./account-preview.html")});
  const {data:{session},error}=await sb.auth.getSession();if(error)throw error;if(!session?.user){location.replace("./account-preview.html?next=warehouse-preview.html");return}
  const {data:p,error:pe}=await sb.from("profiles").select("id,full_name,role,active,is_manager,is_admin").eq("id",session.user.id).maybeSingle();if(pe)throw pe;if(!p||!p.active)throw new Error("Profilo non attivo.");
  profile=p;isManager=!!(p.is_manager||p.is_admin);
@@ -82,7 +83,6 @@ $("whForm").addEventListener("submit",async e=>{e.preventDefault();if(!isManager
 $("whRows").addEventListener("click",async e=>{const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");if(edit){const r=records.find(x=>x.product_name===edit.dataset.edit);if(r){$("whProduct").value=r.product_name;$("whProduct").readOnly=true;$("whLocation").value=r.location;$("whQuantity").value=r.stock_quantity??"";$("whUnit").value=r.stock_unit;$("whSave").textContent="AGGIORNA";window.scrollTo({top:0,behavior:"smooth"})}}if(del){const name=del.dataset.delete;if(!isManager||!confirm("Eliminare "+name+" dal magazzino?"))return;del.disabled=true;const {error}=await sb.from("kitchen_product_locations").delete().eq("product_name",name);if(error){message("Eliminazione non riuscita: "+error.message,true);del.disabled=false;return}await load();message("Prodotto eliminato.")}});
 $("whSearch").addEventListener("input",render);$("whRefresh").addEventListener("click",()=>load().catch(e=>message(e.message,true)));
 $("whLogout").addEventListener("click",async()=>{await sb.auth.signOut();location.replace("./account-preview.html")});
-sb?.auth?.onAuthStateChange((_event,session)=>{if(!session)location.replace("./account-preview.html")});
 init().catch(e=>{console.error(e);message(e.message||"Errore di accesso.",true);$("whRole").textContent="ACCESSO NON DISPONIBILE"});
 </script>
 </body></html>
